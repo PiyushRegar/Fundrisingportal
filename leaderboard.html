@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Fundraising Intern Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2>Fundraising Portal</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
+                    <a href="campaigns.html" class="nav-link">Campaigns</a>
+                    <a href="login.html" class="nav-link">Logout</a>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1 class="title">Leaderboard</h1>
+            <p class="subtitle">Top fundraising interns this month</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Leaderboard Section -->
+            <section class="leaderboard-section">
+                <div class="leaderboard-header">
+                    <h2 class="section-title">Top Fundraisers</h2>
+                    <div class="leaderboard-stats">
+                        <span class="stat-item">Total Participants: <span id="totalParticipants">0</span></span>
+                        <span class="stat-item">Total Raised: <span id="totalRaised">₹0</span></span>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Leaderboard entries will be dynamically added here -->
+                </div>
+                
+                <div id="noLeaderboard" class="no-leaderboard">
+                    <p>No leaderboard data available.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Fundraising Team. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script src="leaderboard.js"></script>
+</body>
+</html> 

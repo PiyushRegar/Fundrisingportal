@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundraising Campaigns - Fundraising Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="campaigns.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2>Fundraising Portal</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                    <a href="campaigns.html" class="nav-link active">Campaigns</a>
+                    <a href="login.html" class="nav-link">Logout</a>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Fundraising Campaigns</h1>
+            <p class="subtitle">Create and support meaningful fundraising campaigns</p>
+        </header>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Campaign Creation Form -->
+            <section class="campaign-form-section">
+                <h2 class="section-title">Create New Campaign</h2>
+                <form id="campaignForm" class="campaign-form">
+                    <div class="form-group">
+                        <label for="campaignTitle" class="form-label">Campaign Title *</label>
+                        <input 
+                            type="text" 
+                            id="campaignTitle" 
+                            name="title" 
+                            class="form-input" 
+                            placeholder="Enter campaign title"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignDescription" class="form-label">Description/Message *</label>
+                        <textarea 
+                            id="campaignDescription" 
+                            name="description" 
+                            class="form-input" 
+                            placeholder="Describe your campaign and its purpose..."
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignImage" class="form-label">Image URL</label>
+                        <input 
+                            type="url" 
+                            id="campaignImage" 
+                            name="imageUrl" 
+                            class="form-input" 
+                            placeholder="https://example.com/image.jpg"
+                        >
+                        <small class="form-help">Enter a valid image URL or leave blank for default image</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="targetAmount" class="form-label">Target Amount (₹) *</label>
+                        <input 
+                            type="number" 
+                            id="targetAmount" 
+                            name="targetAmount" 
+                            class="form-input" 
+                            placeholder="Enter target amount"
+                            min="100"
+                            step="100"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Create Campaign</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Campaigns Display Section -->
+            <section class="campaigns-section">
+                <div class="section-header">
+                    <h2 class="section-title">Active Campaigns</h2>
+                    <div class="campaigns-stats">
+                        <span class="stat-item" id="totalCampaigns">0 Campaigns</span>
+                        <span class="stat-item" id="totalRaised">₹0 Raised</span>
+                    </div>
+                </div>
+                
+                <div id="campaignsList" class="campaigns-grid">
+                    <!-- Campaigns will be dynamically added here -->
+                </div>
+                
+                <div id="noCampaigns" class="no-campaigns">
+                    <p>No campaigns yet. Create the first one above!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Fundraising Team. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script src="campaigns.js"></script>
+</body>
+</html> 

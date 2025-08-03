@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Dashboard - Fundraising Intern Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h2>Fundraising Portal</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                    <a href="campaigns.html" class="nav-link">Campaigns</a>
+                    <a href="login.html" class="nav-link">Logout</a>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <header class="header">
+            <h1 class="title">Welcome, <span id="userName">Intern</span>!</h1>
+            <p class="subtitle">Track your fundraising progress and achievements</p>
+        </header>
+
+        <main class="main-content">
+            <!-- User Stats Section -->
+            <section class="stats-section">
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <h3>Your Referral Code</h3>
+                        <div class="referral-code" id="referralCode">loading...</div>
+                        <p class="stat-subtitle">Share this code to track referrals</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Donations Raised</h3>
+                        <div class="total-amount" id="totalDonations">₹0</div>
+                        <p class="stat-subtitle">Your fundraising total</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add New Submission Section -->
+            <section class="form-section">
+                <h2 class="section-title">Add Your Fundraising</h2>
+                <form id="addSubmissionForm" class="fundraising-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount" class="form-label">Amount Raised (₹)</label>
+                        <input 
+                            type="number" 
+                            id="amount" 
+                            name="amount" 
+                            class="form-input" 
+                            placeholder="Enter amount raised"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Add Submission</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Rewards Section -->
+            <section class="rewards-section">
+                <h2 class="section-title">Rewards & Achievements</h2>
+                <div class="rewards-grid" id="rewardsGrid">
+                    <!-- Rewards will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Recent Activity Section -->
+            <section class="activity-section">
+                <h2 class="section-title">Recent Activity</h2>
+                <div id="recentActivity" class="activity-list">
+                    <!-- Recent activity will be dynamically added here -->
+                </div>
+                <div id="noActivity" class="no-activity">
+                    <p>No recent activity. Start fundraising to see your progress!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Fundraising Team. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script src="intern-dashboard.js"></script>
+</body>
+</html> 

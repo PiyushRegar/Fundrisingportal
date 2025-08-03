@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Test - Fundraising Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Fundraising Portal System Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Data Manager Test</h2>
+        <button onclick="testDataManager()">Test Data Manager</button>
+        <div id="dataManagerResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Server API Test</h2>
+        <button onclick="testServerAPI()">Test Server API</button>
+        <div id="serverAPIResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Add Test Submission</h2>
+        <button onclick="addTestSubmission()">Add Test Submission</button>
+        <div id="testSubmissionResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. View Current Data</h2>
+        <button onclick="viewCurrentData()">View Data</button>
+        <div id="currentDataResult"></div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        // Test Data Manager
+        async function testDataManager() {
+            const resultDiv = document.getElementById('dataManagerResult');
+            resultDiv.innerHTML = '<p class="info">Testing Data Manager...</p>';
+            
+            try {
+                await dataManager.initialize();
+                const submissions = dataManager.getSubmissions();
+                const leaderboard = dataManager.getLeaderboard();
+                
+                resultDiv.innerHTML = `
+                    <p class="success">✅ Data Manager initialized successfully!</p>
+                    <p>Submissions: ${submissions.length}</p>
+                    <p>Leaderboard entries: ${leaderboard.length}</p>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Data Manager error: ${error.message}</p>`;
+            }
+        }
+        
+        // Test Server API
+        async function testServerAPI() {
+            const resultDiv = document.getElementById('serverAPIResult');
+            resultDiv.innerHTML = '<p class="info">Testing Server API...</p>';
+            
+            try {
+                const response = await fetch('/api/data');
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Server API is working!</p>
+                        <p>Submissions: ${data.submissions.length}</p>
+                        <p>Leaderboard entries: ${data.leaderboard.length}</p>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<p class="error">❌ Server API error: ${response.status}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Server API error: ${error.message}</p>`;
+            }
+        }
+        
+        // Add Test Submission
+        async function addTestSubmission() {
+            const resultDiv = document.getElementById('testSubmissionResult');
+            resultDiv.innerHTML = '<p class="info">Adding test submission...</p>';
+            
+            try {
+                const testSubmission = {
+                    id: Date.now(),
+                    name: "Test User",
+                    amount: 5000,
+                    date: new Date().toISOString(),
+                    email: "test@example.com",
+                    referralCode: "testuser2025"
+                };
+                
+                await dataManager.addSubmission(testSubmission);
+                
+                resultDiv.innerHTML = `
+                    <p class="success">✅ Test submission added successfully!</p>
+                    <p>Name: ${testSubmission.name}</p>
+                    <p>Amount: ₹${testSubmission.amount}</p>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Error adding submission: ${error.message}</p>`;
+            }
+        }
+        
+        // View Current Data
+        async function viewCurrentData() {
+            const resultDiv = document.getElementById('currentDataResult');
+            resultDiv.innerHTML = '<p class="info">Loading current data...</p>';
+            
+            try {
+                const submissions = dataManager.getSubmissions();
+                const leaderboard = dataManager.getLeaderboard();
+                const totalAmount = dataManager.getTotalAmount();
+                
+                resultDiv.innerHTML = `
+                    <p class="success">✅ Current data loaded!</p>
+                    <h3>Submissions (${submissions.length}):</h3>
+                    <pre>${JSON.stringify(submissions, null, 2)}</pre>
+                    
+                    <h3>Leaderboard (${leaderboard.length}):</h3>
+                    <pre>${JSON.stringify(leaderboard, null, 2)}</pre>
+                    
+                    <h3>Total Amount Raised: ₹${totalAmount}</h3>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Error loading data: ${error.message}</p>`;
+            }
+        }
+        
+        // Auto-run tests on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                testDataManager();
+                testServerAPI();
+            }, 1000);
+        });
+    </script>
+</body>
+</html> 

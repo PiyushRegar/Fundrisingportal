@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Test - Fundraising Intern Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1 class="auth-title">Dashboard Test</h1>
+                    <p class="auth-subtitle">Test and verify dashboard functionality</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <h3>Quick Actions</h3>
+                    
+                    <div style="margin: 20px 0;">
+                        <button onclick="addTestData()" class="auth-btn" style="margin: 10px;">
+                            Add Test Data
+                        </button>
+                        <button onclick="clearAllData()" class="auth-btn" style="margin: 10px; background: #e53e3e;">
+                            Clear All Data
+                        </button>
+                    </div>
+                    
+                    <div style="margin: 20px 0;">
+                        <button onclick="window.location.href='login.html'" class="auth-btn" style="margin: 10px;">
+                            Go to Login
+                        </button>
+                        <button onclick="window.location.href='dashboard.html'" class="auth-btn" style="margin: 10px;">
+                            Go to Dashboard
+                        </button>
+                    </div>
+                    
+                    <div id="testResults" style="margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                        <h4>Test Results</h4>
+                        <div id="resultsContent">Click "Add Test Data" to start testing.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addTestData() {
+            const testSubmissions = [
+                {
+                    id: Date.now(),
+                    name: "Test User 1",
+                    amount: 5000,
+                    date: new Date().toISOString(),
+                    email: "test1@example.com",
+                    referralCode: "testuser12025"
+                },
+                {
+                    id: Date.now() + 1,
+                    name: "Test User 2",
+                    amount: 7500,
+                    date: new Date().toISOString(),
+                    email: "test2@example.com",
+                    referralCode: "testuser22025"
+                },
+                {
+                    id: Date.now() + 2,
+                    name: "Test User 3",
+                    amount: 12000,
+                    date: new Date().toISOString(),
+                    email: "test3@example.com",
+                    referralCode: "testuser32025"
+                }
+            ];
+            
+            localStorage.setItem('fundraising_submissions', JSON.stringify(testSubmissions));
+            
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML = `
+                <div style="color: #48bb78; font-weight: 600;">✅ Test data added successfully!</div>
+                <div style="margin-top: 10px; font-size: 0.9rem;">
+                    <div>• Added ${testSubmissions.length} test submissions</div>
+                    <div>• Total amount: ₹${testSubmissions.reduce((sum, sub) => sum + sub.amount, 0).toLocaleString()}</div>
+                    <div>• Now you can go to Dashboard to see the data</div>
+                </div>
+            `;
+        }
+        
+        function clearAllData() {
+            localStorage.removeItem('fundraising_submissions');
+            localStorage.removeItem('userInfo');
+            
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML = `
+                <div style="color: #e53e3e; font-weight: 600;">🗑️ All data cleared!</div>
+                <div style="margin-top: 10px; font-size: 0.9rem;">
+                    <div>• Submissions data removed</div>
+                    <div>• User session cleared</div>
+                    <div>• You'll need to login again</div>
+                </div>
+            `;
+        }
+        
+        // Check current data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const submissions = JSON.parse(localStorage.getItem('fundraising_submissions') || '[]');
+            const userInfo = localStorage.getItem('userInfo');
+            
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML = `
+                <div style="font-size: 0.9rem;">
+                    <div><strong>Current Status:</strong></div>
+                    <div>• Submissions: ${submissions.length}</div>
+                    <div>• User logged in: ${userInfo ? 'Yes' : 'No'}</div>
+                    <div>• Total amount: ₹${submissions.reduce((sum, sub) => sum + sub.amount, 0).toLocaleString()}</div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html> 
